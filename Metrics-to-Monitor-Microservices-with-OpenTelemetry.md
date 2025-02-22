@@ -15,23 +15,23 @@ high-level monitoring.
 
 ---
 
-In our project, SuuCat, Metrics has been implemented using **OpenTelemetry** together with **Prometheus**. **OpenTelemetry   
+In our project, Hexarch, Metrics has been implemented using **OpenTelemetry** together with **Prometheus**. **OpenTelemetry   
 Metrics** facilitates consistency and interoperability in the observability arena by offering an extensible   
 and standardized method for instrumenting, gathering, and exporting metric data from applications.   
 And **Prometheus** is an open-source monitoring and alerting toolkit designed for reliability and scalability   
 in modern, dynamic microservices architectures. They both have Nuget packages in .NET and are easy to implement.  
 
 Prometheus can be installed using the following Docker files.   
-More information about the installation is here: https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted
+More information about the installation is here: https://github.com/rifat-simoom/hexarch/wiki/GettingStarted
 
 ![metrics_docker.png](images/metrics_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
   
 ![metrics_docker_override.png](images/metrics_docker_override.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*  
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*  
 
 ![metrics_prometheus_yml.png](images/metrics_prometheus_yml.png)   
-*https://github.com/ebubekirdinc/SuuCat/blob/master/prometheus.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/prometheus.yml*
 ---
 
 In the **prometheus.yml** file above, we define the set of instructions that Prometheus follows to collect metrics   
@@ -44,7 +44,7 @@ For Metrics, we will use the same common project we use for Tracing. We need to 
 “**OpenTelemetry.Exporter.Prometheus.AspNetCore**” package to that project.  
 
 ![metrics_addopentelemetrymetrics.png](images/metrics_addopentelemetrymetrics.png)   
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
 
 As you can see in the image above The extension method **AddOpenTelemetryMetrics()** is used to configure   
 OpenTelemetry metrics for our application. It adds OpenTelemetry to the services collection and configures it   
@@ -63,7 +63,7 @@ microservice in the system: **IdentityMeter**, **OrderMeter**, and **StockMeter*
 different types of metrics.  
 
 ![metrics_opentelemetrymetric.png](images/metrics_opentelemetrymetric.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryMetric.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryMetric.cs*  
 
 Now we will see how these are defined and with example screenshots from Prometheus.  
 
@@ -95,12 +95,12 @@ After defining **CreateUpDownCounter** in OpenTelemetryMetric, we will add a lin
 the Subscription microservice to increase the stock.  
 
 ![createOrderCommandHandler_up_down_counter.png](images/createOrderCommandHandler_up_down_counter.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Subscription/src/Application/Stock/Commands/AddStock/AddStockCommandHandler.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Subscription/src/Application/Stock/Commands/AddStock/AddStockCommandHandler.cs*  
 
 We will also add a line to the OrderCreatedEventConsumer event to reduce the stock each time it is consumed.  
 
 ![orderCreatedEventConsumer_down_counter.png](images/orderCreatedEventConsumer_down_counter.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Subscription/src/Infrastructure/Consumers/Events/OrderCreatedEventConsumer.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Subscription/src/Infrastructure/Consumers/Events/OrderCreatedEventConsumer.cs*  
 
 To see the data generated, type "**stock**" in the search box in Prometheus and select "**subscription_stock_count**"   
 from the list that appears, then click Execute. You will see a screen similar to the one below. Again don't forget to   
@@ -120,7 +120,7 @@ As you can see here, we collect the histogram data with Record(). You can also s
 counter(OrderLongRunningRequestCounter) added for long-running methods.
 
 ![performanceBehaviour_histogram.png](images/performanceBehaviour_histogram.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Order/src/Application/Common/Behaviours/PerformanceBehaviour.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Order/src/Application/Common/Behaviours/PerformanceBehaviour.cs*  
 
 To see the data generated, type “**order**” in the search box in Prometheus and select “**order_method_duration_milliseconds_bucket**”   
 from the list that appears, then click Execute. As a result, you can see the data divided into buckets like below.
@@ -139,7 +139,7 @@ We have seen how to implement metrics in a microservices architecture using Open
 If you are looking for a visually better place, you can use Grafana. But Prometheus will be enough to get you started.
 
 Related to this topic, you can also look at Distributed Tracing.
-[Distributed Tracing with Jaeger and OpenTelemetry](https://github.com/ebubekirdinc/SuuCat/wiki/Distributed-Tracing-with-Jaeger-and-OpenTelemetry)
+[Distributed Tracing with Jaeger and OpenTelemetry](https://github.com/rifat-simoom/hexarch/wiki/Distributed-Tracing-with-Jaeger-and-OpenTelemetry)
 
 More info can be found in the [Prometheus docs](https://prometheus.io/docs/prometheus/latest/getting_started/), 
 

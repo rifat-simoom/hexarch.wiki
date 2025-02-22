@@ -11,7 +11,7 @@ libraries, APIs, instrumentation, and instrumentation guidelines. It makes it si
 understand the performance of distributed systems by assisting them in integrating distributed tracing, monitoring,   
 and logging into their applications.  
 
-In our project, SuuCat, **Distributed Tracing** has been implemented using **OpenTelemetry** together with **Jaeger**.  
+In our project, Hexarch, **Distributed Tracing** has been implemented using **OpenTelemetry** together with **Jaeger**.  
 
 > Jaeger maps the flow of requests and data as they traverse a distributed system. These requests may make calls to   
 multiple services, which may introduce their own delays or errors. Jaeger connects the dots between these disparate   
@@ -22,20 +22,20 @@ Jaeger is 100% open source, cloud native, and infinitely scalable.
 
 Jaeger can be installed using the following Docker files. 
 More information about the installation is here:    
-[Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)  
+[Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)  
  
 ![tracing_docker.png](images/tracing_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
  
 ![tracing_docker-override.png](images/tracing_docker-override.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*
 ---
 
 We will have a shared project called **Tracing**, and other microservices will reference this project.   
 Nuget packages for this project will be as follows.  
 
  ![tracing_nuget.png](images/tracing_nuget.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/Tracing.csproj*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/Tracing.csproj*  
 
 In the Tracing project, we have an **AddOpenTelemetry** method which is a static extension method for the IServiceCollection   
 interface. This method is used to configure and add OpenTelemetry to microservices; this is done in the Startup.cs file   
@@ -45,7 +45,7 @@ with the service name and version.
 ---  
 
 ![tracing_opentelemetry_extension.png](images/tracing_opentelemetry_extension.png)  
-https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
+https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
 
 Every microservice needs to be instrumented in order to enable distributed tracing. This involves adding code to capture  
 timing and contextual information about requests. This information is then used to create a trace that shows the path of  
@@ -56,7 +56,7 @@ This instrumentation collects telemetry data about **incoming HTTP requests** an
 application.  
 
 ![tracing_AddAspNetCoreInstrumentation.png](images/tracing_AddAspNetCoreInstrumentation.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*  
 
 >**o.Filter:** This is a predicate to filter requests by the path that determines whether a given HTTP context should be traced.   
 Here, it’s set to only trace requests that contain “Api” in the path.
@@ -73,7 +73,7 @@ Here, it’s adding a tag with the response length.
 Here, it’s adding tags with the exception type and stack trace.  
 
 ![tracing_AddEntityFrameworkCoreInstrumentation.png](images/tracing_AddEntityFrameworkCoreInstrumentation.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*   
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/OpenTelemetryExtensions.cs*   
 
 The **AddEntityFrameworkCoreInstrumentation()** method is used to add Entity Framework Core instrumentation to the   
 OpenTelemetry pipeline. This instrumentation collects telemetry data about database operations performed using   
@@ -90,7 +90,7 @@ As shown in the above Jaeger screen the generated SQL statement can also be inve
 If you want to manually log trace data, you can do as below.  
 
 ![tracing_signup.png](images/tracing_signup.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Identity/Controllers/AuthController.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Identity/Controllers/AuthController.cs*  
 
 And the result in Jaeger is like this.  
 
@@ -126,7 +126,7 @@ The TraceId is then used to begin a logging scope with _logger.BeginScope. Loggi
 log event that is created within the scope.  
 
 ![tracing_LogContextMiddleware.png](images/tracing_LogContextMiddleware.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Tracing/LogContextMiddleware.cs*  
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Tracing/LogContextMiddleware.cs*  
 
 After adding traceId to Middleware, we can see the **traceId** field in **Kibana** as follows.  
 

@@ -12,7 +12,7 @@ are a few of the strategies that can be used to create fault tolerance.
 ![polly.png](images/polly.png)  
 *https://github.com/App-vNext/Polly*
 
-In SuuCat resiliency and fault tolerance are implemented using **Polly**. Polly is perfect for this kind of work.  
+In Hexarch resiliency and fault tolerance are implemented using **Polly**. Polly is perfect for this kind of work.  
 Polly is a .NET library that provides a number of policies that can be used to implement resiliency and   
 fault tolerance in a microservices architecture. Polly is generally known for being used in HTTP requests to repeat   
 the request when the desired response is not received, e.g.: TimeOut. We know that it is a bad practice in a   
@@ -24,14 +24,14 @@ Now let's see how we use it in our project. The following code calls the **Migra
 the database and seed it with data.
 
 ![polly_programCs](images/polly_programCs.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Assessment/src/WebUI/Program.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Assessment/src/WebUI/Program.cs*
 
 The **MigrateDatabaseAndSeed()** method uses the Polly library to implement a retry policy for a database seeding operation.  
 The **Handle()** method  of the **Policy** class, which describes the kind of exception to be handled, is used to first build a   
 retry policy. In this instance, the policy is configured to handle any exceptions thrown while seeding the database.
 
 ![polly_MigrateDatabaseAndSeed](images/polly_MigrateDatabaseAndSeed.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Assessment/src/Infrastructure/Persistence/ApplicationDbContextInitialiser.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Assessment/src/Infrastructure/Persistence/ApplicationDbContextInitialiser.cs*
 
 The policy is then set up to use the **WaitAndRetry()** method to retry the action up to five times. The amount of time to wait   
 between retries is specified using the sleepDurationProvider option. The **Math.Pow()** function is used to calculate 2 raised   

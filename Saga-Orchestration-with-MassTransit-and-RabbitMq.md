@@ -22,13 +22,13 @@ In a distributed system, complex transactions can be managed by saga orchestrati
 ensuring that even if some local transactions fail, the system is left in a consistent state and   
 that all local transactions are completed properly.
 
-In SuuCat, Saga Orchestration has been implemented using **RabbitMq** and **MassTransit**.  
-**OrderStateMachine** is the state machine(centralized orchestrator) that controls the sequence of events in SuuCat.
+In Hexarch, Saga Orchestration has been implemented using **RabbitMq** and **MassTransit**.  
+**OrderStateMachine** is the state machine(centralized orchestrator) that controls the sequence of events in Hexarch.
 
 In the below code, you can see the Commands, Events, and States of the **OrderStateMachine**.
 
 ![orderStateMachineProps](images/orderStateMachineProps.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs* 
+*https://github.com/rifat-simoom/hexarch/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs* 
 
 Below, you can see, **OrderStateMachine** receives a **CreateOrderMessage**, sets the initial state of the saga,   
 publishes an **OrderCreatedEvent** to notify other services, and transitions to the **OrderCreated** state.   
@@ -36,13 +36,13 @@ publishes an **OrderCreatedEvent** to notify other services, and transitions to 
 the interactions between services.  
 
 ![orderStateMachineInitially](images/orderStateMachineInitially.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 The **Initially** method is used to define the initial state of the state machine.   
 In this case, the **CreateOrderMessage** is the initial trigger for the state machine, which is sent from the **Order Microservice**.  
 
 ![orderMicroserviceCreateOrderCommand](images/orderMicroserviceCreateOrderCommand.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Order/src/Application/Order/Commands/CreateOrder/CreateOrderCommandHandler.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Order/src/Application/Order/Commands/CreateOrder/CreateOrderCommandHandler.cs*
 
 The **When** method is used to specify the event that triggers the transition from the current state to the next state.   
 In this case, the **CreateOrderMessage** triggers the transition.
@@ -59,7 +59,7 @@ In order not to prolong it any further, we will try to focus on the **OrderState
 consumer classes in this article.
 
 ![orderCreatedEventConsumer](images/orderCreatedEventConsumer.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Subscription/src/Infrastructure/Consumers/Events/OrderCreatedEventConsumer.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Subscription/src/Infrastructure/Consumers/Events/OrderCreatedEventConsumer.cs*
 
 After that **TransitionTo** is used to transition the state machine to the **OrderCreated** state after the **OrderCreatedEvent**  
 has been published.
@@ -68,7 +68,7 @@ has been published.
 Now let's go to the second part of the **OrderStateMachine**.  
 
 ![orderStateMachineOrderCreated](images/orderStateMachineOrderCreated.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 In this part, we can see the next two states of the state machine after the **OrderCreated** state,   
 based on whether the stock reservation for the order **succeeds** or **fails**.   
@@ -81,7 +81,7 @@ and the state machine transitions to the **StockReservationFailed** state.
 Now let's go to the last part in **OrderStateMachine**.  
 
 ![orderStateMachineFinal](images/orderStateMachineFinal.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/StateMachines/SagaOrchestrationStateMachine/StateMachines/OrderStateMachine.cs*
 
 This state machine's last section explains how the saga will behave after the stock has been effectively reserved and   
 the payment has either been **successful** or **unsuccessful**.   

@@ -23,13 +23,13 @@ it takes to fix problems. As a result of the development teams' ability to ident
 downtime can be avoided and the effect on users is minimized.
 ---
 Health checking can be installed using the following Docker files. More information about the installation is here:  
-[Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)  
+[Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)  
 ![health_check_docker.png](images/health_check_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
    
 
 ![health_check_docker_override.png](images/health_check_docker_override.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*
 .  
 Note that, as can be seen under the environment section, each microservices must be set separately.
 ---
@@ -73,11 +73,11 @@ But in order to see the health status of all microservices at once, we have impl
 
 **endpoints.MapHealthChecksUI();** is added to the **Startup.cs** file of the **HealthCheck** project.  
 ![healthCheckStartUp](images/healthCheckStartUp.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/WebApps/HealthCheck/Program.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/WebApps/HealthCheck/Program.cs*
 
 And appsettings.json file:  
 ![healthCheckAppsettings](images/healthCheckAppsettings.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/WebApps/HealthCheck/appsettings.json*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/WebApps/HealthCheck/appsettings.json*
 
 Use the following URL to access the health check page of all microservices:
 

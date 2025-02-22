@@ -18,24 +18,24 @@ The underlying workings of the microservices ecosystem are abstracted away by AP
 enables the services to develop independently without affecting the clients.  
 ---
 ![arch_for_ocelot.png](images/arch_for_ocelot.png)
-*SuuCat architecture with Ocelot as gateway*
+*Hexarch architecture with Ocelot as gateway*
 
-In SuuCat, API Gateway has been implemented using **Ocelot**. Ocelot is an open-source API Gateway that   
+In Hexarch, API Gateway has been implemented using **Ocelot**. Ocelot is an open-source API Gateway that   
 is designed specifically for Microservices Architecture. It is based on the ASP.NET Core framework and can be used with   
 any backend services that are written in any language.
 
-Ocelot can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)  
+Ocelot can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)  
   
 ![ocelot_docker.png](images%2Focelot_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*  
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*  
 
 ![ocelot_docker_override.png](images%2Focelot_docker_override.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*
 ---
 The following code is a section of the **ocelot.development.json** file.
 
 ![ocelot_first](images/ocelot_first.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
 
 This configuration specifies a route that forwards requests with certain HTTP methods and path templates to a   
 downstream service over HTTP, while enforcing authentication using a specific authentication provider and   
@@ -64,14 +64,14 @@ permits requests with the "**notification_scope**" scope and is configured to ut
 
 If there is no **notification_scope** in the JWT token, the request will be rejected with a **403 Forbidden**.  
 More on scopes can be found in the IdentityServer4 documentation of this article series.  
-[Authorization and Authentications with IdentityServer](https://github.com/ebubekirdinc/SuuCat/wiki/IdentityServer)
+[Authorization and Authentications with IdentityServer](https://github.com/rifat-simoom/hexarch/wiki/IdentityServer)
 ---
 
 ### Rate Limiting
 In the following code, the API Gateway is configured for rate limiting.  
 
 ![ocelot_ratelimiting](images/ocelot_ratelimiting.png)    
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
 
 This configuration sets up rate limiting for API requests, allowing only one request per 3-second period. After 1 second,  
 the rate limit counter will be reset. If the limit is exceeded, the request will be rejected with a **429 Too Many Requests**.     
@@ -84,7 +84,7 @@ the rate limit counter will be reset. If the limit is exceeded, the request will
 In the following code, the API Gateway is configured for caching.
 
 ![ocelot_FileCacheOptions](images/ocelot_FileCacheOptions.png)    
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/ApiGateways/OcelotGateway/ocelot.development.json*
 
 **FileCacheOptions** specifies the options for file caching in Ocelot.  
 **TtlSeconds** is the time to live (TTL) for cached responses, in seconds. In this example, it is set to 60,   

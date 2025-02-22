@@ -10,12 +10,12 @@ Because IdentityServer is so flexible and versatile, developers may combine it w
 add their own authentication and permission logic. As well as working with tokens, claims, and   
 other security-related features, it offers a comprehensive collection of tools and libraries.
 ---
-IdentityServer can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)
+IdentityServer can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)
 ![identity_docker.png](images/identity_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
 
 ![identity_docker_override.png](images/identity_docker_override.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*  
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*  
 .   
 >  -IdentityServerURL=http://identity.api    
 >This line should be added to every microservice in order to communicate with IdentityServer.
@@ -41,7 +41,7 @@ to restricted resources.
 In the following code, the **ClientCredentials** grant type is configured in the **Identity** project.
 
 ![identity_clientCredentials](images/identity_clientCredentials.png)   
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Identity/Config.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Identity/Config.cs*
 
 The **AllowedScopes** property specifies the scopes that the client is allowed to request. If the requested scope is not  
 present in this list, the request will be rejected with a **403 Forbidden**.

@@ -17,7 +17,7 @@ microservices produce can be overwhelming, making it challenging to handle and a
 Additionally, logging infrastructure must be dependable and scalable, which can be difficult to execute,   
 in order to collect log data from numerous services.
 ---
-In the SuuCat project, distributed logging is implemented with **ElasticSearch**, **Kibana**, and **SeriLog**.  
+In the Hexarch project, distributed logging is implemented with **ElasticSearch**, **Kibana**, and **SeriLog**.  
 SeriLog is a logging framework that allows distributed tracing in .NET.  
 ElasticSearch is a distributed, open-source search and analytics engine for all types of data.  
 Kibana is an open-source data visualization plugin for ElasticSearch.
@@ -28,7 +28,7 @@ Kibana is an open-source data visualization plugin for ElasticSearch.
 
 After that, we can configure SeriLog in the Logging project like below.
 ![serilog_config.png](images/serilog_config.png)    
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/BuildingBlocks/Logging/SeriLogger.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/BuildingBlocks/Logging/SeriLogger.cs*
 
 Here you can find descriptions of some of the settings properties.  
 
@@ -47,13 +47,13 @@ which matches the logs. This is used to optimize the Elasticsearch storage and s
 stored in on the Elasticsearch server.
 
 
-**ElasticSearch** and **Kibana** can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)
+**ElasticSearch** and **Kibana** can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)
 
 ![elastic_docker.png](images/elastic_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
  
 ![elastic_docker_override.png](images/elastic_docker_override.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*
  
 Then proceed to  [http://localhost:9200/](http://localhost:9200/) to get to the **ElasticSearch** page.  
 If you see the following screen, it means that ElasticSearch is up and running.  
@@ -68,8 +68,8 @@ You can use default credentials to log in to Kibana.
 > user: elastic  
 > password: changeme
 
-Once you log in, you can create your index like below. Define it like "suucat*". You can get all logs starting with   
-"suucat" by putting * at the end.  
+Once you log in, you can create your index like below. Define it like "hexarch*". You can get all logs starting with   
+"hexarch" by putting * at the end.  
 
 ![kibana_create_index.png](images/kibana_create_index.png)  
 *http://localhost:5601/app/management/kibana/indexPatterns/create*

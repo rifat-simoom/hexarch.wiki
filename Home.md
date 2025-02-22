@@ -1,6 +1,6 @@
-# Welcome to the SuuCat wiki!
+# Welcome to the Hexarch wiki!
 
-You'll find here all the information you need to know about the SuuCat project.
+You'll find here all the information you need to know about the Hexarch project.
 
 This project is a collection of microservices that provide a set of functionalities 
 for managing online IQ tests.     
@@ -11,25 +11,25 @@ The project is built using .NET 7, and uses a several databases like PostgreSQL,
 
 Development is still in progress.
 
- [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/Getting-Started)  
+ [Getting Started](https://github.com/rifat-simoom/hexarch/wiki/Getting-Started)  
 
- [Saga Orchestration with MassTransit and RabbitMq](https://github.com/ebubekirdinc/SuuCat/wiki/Saga-Orchestration-with-MassTransit-and-RabbitMq)
+ [Saga Orchestration with MassTransit and RabbitMq](https://github.com/rifat-simoom/hexarch/wiki/Saga-Orchestration-with-MassTransit-and-RabbitMq)
 
- [Eventual Consistency with Integration Events using RabbitMq](https://github.com/ebubekirdinc/SuuCat/wiki/Eventual-Consistency-with-Integration-Events-using-RabbitMq)
+ [Eventual Consistency with Integration Events using RabbitMq](https://github.com/rifat-simoom/hexarch/wiki/Eventual-Consistency-with-Integration-Events-using-RabbitMq)
 
- [API Gateway with Ocelot](https://github.com/ebubekirdinc/SuuCat/wiki/API-Gateway-with-Ocelot)
+ [API Gateway with Ocelot](https://github.com/rifat-simoom/hexarch/wiki/API-Gateway-with-Ocelot)
 
- [Authorization and Authentication with IdentityServer](https://github.com/ebubekirdinc/SuuCat/wiki/Authorization-and-Authentication-with-IdentityServer)
+ [Authorization and Authentication with IdentityServer](https://github.com/rifat-simoom/hexarch/wiki/Authorization-and-Authentication-with-IdentityServer)
 
- [Distributed Logging with ElasticSearch, Kibana and SeriLog](https://github.com/ebubekirdinc/SuuCat/wiki/Distributed-Logging-with-ElasticSearch,-Kibana,-and-SeriLog)
+ [Distributed Logging with ElasticSearch, Kibana and SeriLog](https://github.com/rifat-simoom/hexarch/wiki/Distributed-Logging-with-ElasticSearch,-Kibana,-and-SeriLog)
 
- [Resiliency and Fault Tolerance with Polly](https://github.com/ebubekirdinc/SuuCat/wiki/Resiliency-and-Fault-Tolerance-with-Polly)
+ [Resiliency and Fault Tolerance with Polly](https://github.com/rifat-simoom/hexarch/wiki/Resiliency-and-Fault-Tolerance-with-Polly)
 
- [Health Check with WatchDogs](https://github.com/ebubekirdinc/SuuCat/wiki/Health-Check-with-WatchDogs) 
+ [Health Check with WatchDogs](https://github.com/rifat-simoom/hexarch/wiki/Health-Check-with-WatchDogs) 
 
- [Distributed Tracing with Jaeger and OpenTelemetry](https://github.com/ebubekirdinc/SuuCat/wiki/Distributed-Tracing-with-Jaeger-and-OpenTelemetry)  
+ [Distributed Tracing with Jaeger and OpenTelemetry](https://github.com/rifat-simoom/hexarch/wiki/Distributed-Tracing-with-Jaeger-and-OpenTelemetry)  
 
- [Metrics to Monitor Microservices with OpenTelemetry and Prometheus](https://github.com/ebubekirdinc/SuuCat/wiki/Metrics-to-Monitor-Microservices-with-OpenTelemetry)  
+ [Metrics to Monitor Microservices with OpenTelemetry and Prometheus](https://github.com/rifat-simoom/hexarch/wiki/Metrics-to-Monitor-Microservices-with-OpenTelemetry)  
 
 
 
@@ -41,7 +41,7 @@ Development is still in progress.
 
 
 ## Contributing
-:star: Star this project on GitHub - it's the first step to become a SuuCat supporter!
+:star: Star this project on GitHub - it's the first step to become a Hexarch supporter!
  
 Contributions are welcome! If you find a bug or have an idea for a new feature, please open an issue or submit a pull request.
 

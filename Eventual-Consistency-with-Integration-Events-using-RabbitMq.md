@@ -18,7 +18,7 @@ All microservices may not immediately receive the notification and update their 
 Inconsistencies might exist during this period, but they will eventually get resolved as all microservices   
 update their data stores.
 
-In SuuCat, Eventual Consistency has been implemented using **RabbitMq** and **MassTransit**.  
+In Hexarch, Eventual Consistency has been implemented using **RabbitMq** and **MassTransit**.  
 When a microservice needs to update its data store, it publishes an event to a message broker.   
 Then, other microservices can subscribe to the event and update their data stores accordingly.    
 Think of it as a topic message sent by **Azure Service Bus**, but here **RabbitMq** is used.   
@@ -26,22 +26,22 @@ In the real world, you will most likely be using Azure Service Bus or SQS-EventB
 In the future, I plan to do a version of this with **Azure Service Bus**.
 
 ---
-Health checking can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/ebubekirdinc/SuuCat/wiki/GettingStarted)
+Health checking can be installed using the following Docker files. More information about the installation is here:  [Getting Started](https://github.com/rifat-simoom/hexarch/wiki/GettingStarted)
 
 ![rabbit_docker.png](images/rabbit_docker.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.yml*
  
 
 ![rabbit_docker_overrirde.png](images/rabbit_docker_overrirde.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/docker-compose.override.yml*
+*https://github.com/rifat-simoom/hexarch/blob/master/docker-compose.override.yml*
 ---
-Now that we have the project working, let's see how we use Eventual Consistency in SuuCat. As you can see in the   
+Now that we have the project working, let's see how we use Eventual Consistency in Hexarch. As you can see in the   
 following code, the **SignUp** method is an HTTP POST method that creates a new user in the **Identity Microservice**.   
 When a new user is created, an event named **UserCreatedEvent** is published using the message broker: RabbitMQ.   
 The **UserCreatedEvent** contains information about the newly created user, including the user ID, email, and username.
 
 ![sign_up_ec](images/sign_up_ec.png)
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Identity/Controllers/AuthController.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Identity/Controllers/AuthController.cs*
 
 The **UserCreatedEventConsumer** class in **Account Microservice** is a consumer that listens for **UserCreatedEvent** messages   
 and updates the local database in response. The **Consume()** method of this consumer checks if the user already exists   
@@ -50,7 +50,7 @@ using the information contained in the **UserCreatedEvent**.
 The new user is then saved to the database.  
 
 ![userCreatedEventComsumer_ec](images/userCreatedEventComsumer_ec.png)  
-*https://github.com/ebubekirdinc/SuuCat/blob/master/src/Services/Account/src/Infrastructure/Consumers/UserCreatedEventComsumer.cs*
+*https://github.com/rifat-simoom/hexarch/blob/master/src/Services/Account/src/Infrastructure/Consumers/UserCreatedEventComsumer.cs*
 
 This implementation of ***Eventual Consistency*** ensures that all microservices eventually have consistent user data.   
 The SignUp method creates a new user in one microservice and publishes an event to notify other microservices of the new user.   
