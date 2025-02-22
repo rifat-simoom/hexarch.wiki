@@ -8,9 +8,9 @@ The following tools will be needed to run the project
 * [Docker Desktop](https://www.docker.com/products/docker-desktop)
 * [DBeaver](https://dbeaver.io/)
 
-1. Clone the repository to your local machine under /SuuCat directory
+1. Clone the repository to your local machine under /Hexarch directory
  ```console
-git clone https://github.com/ebubekirdinc/SuuCat.git
+git clone https://github.com/rifat-simoom/hexarch.git
 
 ```
 2. Make sure Docker Desktop is running on your local machine.  
